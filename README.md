@@ -54,3 +54,5 @@
 5. `ATV-Mac-Restart.cmd`: after changing `data\atv-macos.json` (ram_mb, cpus, jit_mb, env),
    restarts the app so the new settings apply, then keeps it alive like the keeper.
    `env.HV_STATS` (default 30) makes the engine log its speed every N seconds.
+
+<!-- fork build trigger -->
