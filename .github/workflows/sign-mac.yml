@@ -1,0 +1,27 @@
+name: atv-sign (macOS)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "pc/atv-sign/**"
+      - ".github/workflows/sign-mac.yml"
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust
+        run: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+      - name: Build atv-sign
+        run: |
+          source "$HOME/.cargo/env"
+          cargo build --release --locked --manifest-path pc/atv-sign/Cargo.toml
+          ./pc/atv-sign/target/release/atv-sign --help || true
+          file pc/atv-sign/target/release/atv-sign
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atv-sign-macos
+          path: pc/atv-sign/target/release/atv-sign
