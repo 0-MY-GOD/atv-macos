@@ -172,7 +172,13 @@ final class Host {
         let release = Release.recommended
         let have = (try? FileManager.default.attributesOfItem(atPath: ipsw.path)[.size] as? Int64) ?? 0
         if have == release.bytes { return }
-        let needed = release.bytes - have + (24 << 30)
+        // A 64 GB Apple TV has only about 32 GB free, so the old 24 GB reserve
+        // (ipsw + 24 GB ≈ 40 GB) rejected every install before it started.
+        // Verified on a 64 GB Apple TV 4K (AppleTV14,1, tvOS 27.2): with Sequoia
+        // 15.6.1 the peak is the 15.7 GB ipsw plus 18.2 GB written to disk.img;
+        // about 1 GB stayed free, and the ipsw is removed as soon as restore ends.
+        // 4 GB of headroom is enough for that model.
+        let needed = release.bytes - have + (4 << 30)
         guard Storage.freeBytes > needed else {
             throw HostError(String(format: "Not enough storage: %.1f GB free, %.1f GB needed for the download and the new Mac.",
                                    Double(Storage.freeBytes) / Double(1 << 30), Double(needed) / Double(1 << 30)))

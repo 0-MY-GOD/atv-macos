@@ -1,5 +1,13 @@
 # atv-macos — macOS on Apple TV 4K (3rd gen) via a tvOS port of Henge
 
+> **Fork update — 64 GB Apple TV 4K (3rd gen) adaptation: installed and verified.**
+> The installer now requires 4 GiB of headroom instead of 24 GiB, so a stock
+> 64 GB unit (~31.7 GiB free) can download and restore macOS Sequoia 15.6.1
+> (24G90). On real hardware (`AppleTV14,1`, tvOS 27.2) the restore finished and
+> the virtual Mac booted with 3072 MB RAM / 4 CPUs. See
+> [docs/64gb-apple-tv-4k-3rd-gen.md](docs/64gb-apple-tv-4k-3rd-gen.md) for the
+> measurements and restore log.
+
 ## Target
 - Apple TV on tvOS 27.2 at 192.168.1.239, already developer-paired from Windows
   (AppleTV-Windows-Lab, pymobiledevice3 11.49.1, userspace RSD tunnel).
@@ -31,7 +39,10 @@
       and the EDR log flag stubbed (unreachable on Apple TV)
 - [x] Windows keeper (`pc/atv_keeper.py`): launches the app suspended with the VNC password,
       services JIT over debugproxy, follows /status, relaunches on exit
-- [ ] Storage capacity (64 or 128 GB)
+- [x] Storage capacity (64 or 128 GB): **64 GB verified** — macOS 15.6.1 installed
+      and booted on a 64 GB `AppleTV14,1` (tvOS 27.2) after lowering the download
+      headroom reserve from 24 GiB to 4 GiB; see
+      [docs/64gb-apple-tv-4k-3rd-gen.md](docs/64gb-apple-tv-4k-3rd-gen.md)
 - [x] tvOS app (`tv/app`): unattended host, built-in VNC (RFB 3.3–3.8, Raw/ZRLE, VNC auth),
       status page on :8080; CI builds an unsigned arm64 tvOS IPA
 - [ ] libslirp + glib for appletvos (guest networking)
